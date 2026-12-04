@@ -3,7 +3,7 @@
 | Phase | Observed artifacts and status | Commit or review |
 | --- | --- | --- |
 | 1 · Product discovery | Phase 1 documents exist. Detailed session and user-confirmed settings pending. | [Product documentation commit](https://github.com/Pavansriram59/Shift-Duty-Roster/commit/34022708521502c206d96281c3dc75c91f9bffcb) |
-| 2 · Engineering planning | Repository guidance, architecture baseline, implementation plan and evidence templates drafted. See [planning session](#phase-2-planning-session). | User review and commit pending |
+| 2 · Engineering planning | Repository guidance, architecture baseline, implementation plan and evidence templates drafted. See [planning session](#phase-2-planning-session). | [Engineering planning commit](https://github.com/Pavansriram59/Shift-Duty-Roster/commit/fa9af6973102811b06c8a4a8dac281e6f95a2149). Detailed human review pending. |
 | Foundation | Pending | Pending |
 | Scheduling setup | Pending | Pending |
 | Publication and replacement | Pending | Pending |
@@ -97,3 +97,5 @@ Date 2026-12-04. Starting revision `34022708521502c206d96281c3dc75c91f9bffcb`. U
 - From the cloud shell, `python -m pip --isolated install --dry-run --ignore-installed --no-input --disable-pip-version-check --cache-dir "$scratch/cache" --index-url https://pypi.org/simple 'fastapi==0.165.1' 'pydantic==2.14.4' 'uvicorn==0.55.0' 'sqlalchemy==2.1.9' 'alembic==1.20.1' 'psycopg[binary]==3.3.9' 'pytest==9.2.0' 'httpx==0.29.0' 'pwdlib[argon2]==0.4.2'` exited 0 on Python 3.12.14. The PostgreSQL Docker image release metadata reported 17.12.
 - These are dependency-resolution results. Application build, migration, test, deployment and benchmark results are pending scaffolding. Human review is pending.
 - A repository-root Python documentation check exited 0 after verifying all eight new Markdown files, relative links and anchors, whitespace, and traceability for every Phase 1 FR, NFR and user-story ID. Git reported no tracked-file changes. Solo self-review found no scope drift in the documented workflow. Container digests, Actions revisions and application-level validation remain foundation tasks.
+
+- The project owner authorized publication with the follow-up “Commit and push the above changes”.

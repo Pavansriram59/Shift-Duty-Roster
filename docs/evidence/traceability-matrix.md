@@ -22,7 +22,7 @@ The checks below are release targets derived from Phase 1. Pending means executi
 
 | Judging criterion | Evidence to link | Status |
 | --- | --- | --- |
-| Lifecycle coverage · 30 | Product commit, architecture and phase log, testing, release and retrospective | Phase 1 commit recorded. Remaining artifacts pending. |
+| Lifecycle coverage · 30 | Product commit, architecture and phase log, testing, release and retrospective | Phase 1 and [Phase 2 planning](https://github.com/Pavansriram59/Shift-Duty-Roster/commit/fa9af6973102811b06c8a4a8dac281e6f95a2149) recorded. Implementation and release artifacts pending. |
 | Codex capabilities · 25 | Observed tool use, changes, diagnosis and review with linked sessions | Planning session recorded. Implementation evidence pending. |
 | Model discipline · 20 | User-confirmed settings, rationale and human review | Pending |
 | Engineering craft · 15 | CI, authorization, migrations, concurrency and reproducible release | Pending |
