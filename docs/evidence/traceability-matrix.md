@@ -1,0 +1,29 @@
+# Requirement and evidence traceability
+
+The checks below are release targets derived from Phase 1. Pending means execution evidence is unavailable. Replace it with a verified run, relevant assertion and commit SHA when available. See [requirements](../product/requirements.md) and [stories](../product/user-stories.md).
+
+| Requirement and stories | Owning phase | Planned verification | Evidence |
+| --- | --- | --- | --- |
+| FR-01, NFR-01 · US-01 | Foundation, publication and replacement | HTTP object and department isolation, session/CSRF tests, staff sees published duties | Pending |
+| FR-02–03 · US-02, US-03 | Scheduling setup | Qualification expiry, deactivation history, template snapshots and draft slot generation | Pending |
+| FR-04 · US-03 | Publication and replacement | Half-open intervals, rest, overnight conflicts, shortage acknowledgement and stable published snapshots | Pending |
+| FR-05 · US-04 and US-07 | Publication and replacement, requests | Absence and approved leave open vacancies, declined and pending requests preserve duties | Pending |
+| FR-06 · US-05 | Publication and replacement | Eligibility exclusions, rank order, tie-break, incomplete history and zero eligible candidates | Pending |
+| FR-07 · US-06 | Publication and replacement | Consent, expiry, concurrency across vacancies, retry deduplication and stale confirmation | Pending |
+| FR-08 · US-08 | Requests, insights and PWA | Two-party consent, approval, conflict and atomic rollback | Pending |
+| FR-09 · US-09 | Requests, insights and PWA | 28-day workload totals, exclusion of withdrawn assignments and incomplete history | Pending |
+| FR-10 · US-03, US-04, US-06–US-09 | Publication and replacement, requests | Transactional audit and notifications, read permissions and unread state | Pending |
+| NFR-02 | Foundation and release | Synthetic data review, log and artifact inspection, data minimization | Pending |
+| NFR-03–04 · US-10 | Requests, insights and PWA | 360 px and desktop keyboard walkthrough, installation, offline cache and reconnect | Pending |
+| NFR-05 | Release | 30 post-warm-up requests with 50 staff, two departments and four weeks of history | Pending |
+| NFR-06 | Foundation through release | Clean-checkout runbook, seed, migration, integration and scripted demo smoke | Pending |
+
+## Competition evidence
+
+| Judging criterion | Evidence to link | Status |
+| --- | --- | --- |
+| Lifecycle coverage · 30 | Product commit, architecture and phase log, testing, release and retrospective | Phase 1 commit recorded. Remaining artifacts pending. |
+| Codex capabilities · 25 | Observed tool use, changes, diagnosis and review with linked sessions | Planning session recorded. Implementation evidence pending. |
+| Model discipline · 20 | User-confirmed settings, rationale and human review | Pending |
+| Engineering craft · 15 | CI, authorization, migrations, concurrency and reproducible release | Pending |
+| Problem value and originality · 10 | Explained replacement demo, consent, and measured rehearsal | Pending |
