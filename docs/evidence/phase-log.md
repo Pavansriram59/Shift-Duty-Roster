@@ -5,6 +5,7 @@
 | 1 · Product discovery | Phase 1 documents exist. Detailed session and user-confirmed settings pending. | [Product documentation commit](https://github.com/Pavansriram59/Shift-Duty-Roster/commit/34022708521502c206d96281c3dc75c91f9bffcb) |
 | 2 · Engineering planning | Repository guidance, architecture baseline, implementation plan and evidence templates drafted. See [planning session](#phase-2-planning-session). | [Engineering planning commit](https://github.com/Pavansriram59/Shift-Duty-Roster/commit/fa9af6973102811b06c8a4a8dac281e6f95a2149). Detailed human review pending. |
 | Architecture and experience design | [Design package and verification](architecture-design-session.md) | Local phase commit `2ce47fdd3779c6d9a94e1fd304a40973e95d4da9`. Human policy review pending. |
+| Repository Git skill and design handoff | [Skill validation and publication evidence](git-workflow-session.md) | Local phase commit `9d7d85fc998d1021efd45d17bfc06986117c374f`. |
 | Foundation | Pending | Pending |
 | Scheduling setup | Pending | Pending |
 | Publication and replacement | Pending | Pending |

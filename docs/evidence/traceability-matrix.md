@@ -25,7 +25,7 @@ The [architecture review](../architecture/design-review.md) maps the design to e
 | Judging criterion | Evidence to link | Status |
 | --- | --- | --- |
 | Lifecycle coverage · 30 | Product commit, architecture and phase log, testing, release and retrospective | Phase 1 and [Phase 2 planning](https://github.com/Pavansriram59/Shift-Duty-Roster/commit/fa9af6973102811b06c8a4a8dac281e6f95a2149) recorded. Implementation and release artifacts pending. |
-| Codex capabilities · 25 | Observed tool use, changes, diagnosis and review with linked sessions | Planning session recorded. Implementation evidence pending. |
+| Codex capabilities · 25 | Observed tool use, changes, diagnosis and review with linked sessions | Planning and design sessions recorded. The [Git workflow session](git-workflow-session.md) records skill validation and design handoff. Implementation evidence pending. |
 | Model discipline · 20 | User-confirmed settings, rationale and human review | Pending |
 | Engineering craft · 15 | CI, authorization, migrations, concurrency and reproducible release | Pending |
 | Problem value and originality · 10 | Explained replacement demo, consent, and measured rehearsal | Pending |
