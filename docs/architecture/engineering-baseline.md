@@ -1,5 +1,7 @@
 # Engineering baseline
 
+The [system architecture](system-architecture.md) links the schema, HTTP contract, scheduling rules, workflow diagrams, decision records and interface designs.
+
 ## Deployment and boundaries
 
 Deploy the Angular PWA and FastAPI under one origin, with API routes under `/api/v1` and PostgreSQL on the internal network. Compose runs these components for development and the runnable release. The API is the source of truth for role and record access, current roster state, and eligibility decisions.

@@ -18,6 +18,8 @@ The checks below are release targets derived from Phase 1. Pending means executi
 | NFR-05 | Release | 30 post-warm-up requests with 50 staff, two departments and four weeks of history | Pending |
 | NFR-06 | Foundation through release | Clean-checkout runbook, seed, migration, integration and scripted demo smoke | Pending |
 
+The [architecture review](../architecture/design-review.md) maps the design to every FR, NFR and story. The [design session](architecture-design-session.md) records contract, diagram and wireframe checks. Runtime evidence remains pending.
+
 ## Competition evidence
 
 | Judging criterion | Evidence to link | Status |

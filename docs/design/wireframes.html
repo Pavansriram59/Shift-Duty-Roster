@@ -1,0 +1,936 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>CareRoster · Interface wireframes</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #18332e;
+        --muted: #4e675f;
+        --brand: #11594e;
+        --line: #cfdbd6;
+        --pale: #edf5f1;
+        --paper: #fff;
+        --warn: #814517;
+        --sand: #fcf2e4;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #eff3f1;
+        color: var(--ink);
+        font:
+          16px/1.48 "Inter",
+          "Segoe UI",
+          Arial,
+          sans-serif;
+      }
+      main,
+      header.top {
+        max-width: 1480px;
+        margin: auto;
+        padding: 24px clamp(14px, 3vw, 48px);
+      }
+      header.top {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 18px;
+      }
+      h1,
+      h2,
+      h3,
+      h4,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(30px, 4vw, 48px);
+        letter-spacing: -0.05em;
+        line-height: 1.08;
+      }
+      h2 {
+        font-size: clamp(23px, 2.3vw, 34px);
+        letter-spacing: -0.04em;
+      }
+      h3 {
+        font-size: 21px;
+        letter-spacing: -0.03em;
+      }
+      h4 {
+        font-size: 16px;
+      }
+      p,
+      small {
+        color: var(--muted);
+      }
+      small,
+      .small {
+        font-size: 13px;
+      }
+      .mono,
+      .date,
+      .tag,
+      td {
+        font-variant-numeric: tabular-nums;
+      }
+      .top p {
+        margin-top: 6px;
+      }
+      .index {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .index a,
+      .action {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 7px 12px;
+        border: 1px solid var(--line);
+        border-radius: 7px;
+        text-decoration: none;
+        color: var(--brand);
+        background: white;
+        font-weight: 650;
+      }
+      .index a:hover,
+      .rail a:hover {
+        text-decoration: underline;
+      }
+      a {
+        color: var(--brand);
+      }
+      a:focus-visible {
+        outline: 3px solid #a65808;
+        outline-offset: 3px;
+      }
+      main {
+        padding-top: 0;
+      }
+      .window {
+        background: white;
+        border: 1px solid #bdcec5;
+        border-radius: 14px;
+        overflow: hidden;
+        margin-bottom: 24px;
+      }
+      .desk {
+        display: grid;
+        grid-template-columns: 188px minmax(0, 1fr);
+      }
+      .rail {
+        background: #173f37;
+        color: white;
+        padding: 24px 16px;
+      }
+      .word {
+        font-size: 22px;
+        font-weight: 750;
+        letter-spacing: -0.055em;
+        display: flex;
+        align-items: center;
+        gap: 9px;
+      }
+      .mark {
+        font-weight: bold;
+        display: inline-grid;
+        place-items: center;
+        width: 26px;
+        height: 26px;
+        border: 1px solid #a4c9b8;
+        border-radius: 6px;
+      }
+      .rail small {
+        color: #c0d8cd;
+      }
+      .rail nav {
+        display: grid;
+        gap: 4px;
+        margin-top: 26px;
+      }
+      .rail a {
+        color: #d8e9e1;
+        text-decoration: none;
+        padding: 9px 10px;
+        border-radius: 5px;
+      }
+      .rail a[aria-current] {
+        background: #d6ebdf;
+        color: #173f37;
+        font-weight: 700;
+      }
+      .space {
+        padding: clamp(16px, 2.5vw, 36px);
+        min-width: 0;
+      }
+      .head,
+      .row,
+      .line {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .head {
+        margin-bottom: 20px;
+        align-items: flex-start;
+      }
+      .head p {
+        margin-top: 3px;
+      }
+      .status,
+      .tag {
+        font-size: 13px;
+        border: 1px solid #adc7b9;
+        border-radius: 5px;
+        padding: 3px 7px;
+        color: #245742;
+        background: #edf5ef;
+        font-weight: 650;
+        display: inline-block;
+      }
+      .warn {
+        color: var(--warn);
+        background: var(--sand);
+        border-color: #d1ab77;
+      }
+      .stats,
+      .cols,
+      .duo,
+      .phonegrid {
+        display: grid;
+        gap: 14px;
+      }
+      .stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        margin: 16px 0 24px;
+      }
+      .metric,
+      .card,
+      .phone {
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        padding: 16px;
+        background: white;
+        min-width: 0;
+      }
+      .metric strong {
+        display: block;
+        font-size: 30px;
+        line-height: 1.3;
+        font-weight: 650;
+      }
+      .metric span {
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .cols {
+        grid-template-columns: 1.15fr 1fr;
+      }
+      .duo {
+        grid-template-columns: 1fr 1fr;
+      }
+      .row {
+        padding: 12px 0;
+        border-top: 1px solid var(--line);
+        align-items: flex-start;
+      }
+      .row:first-of-type {
+        margin-top: 10px;
+      }
+      .row p {
+        font-size: 14px;
+      }
+      .action.primary {
+        background: var(--brand);
+        color: white;
+        border-color: var(--brand);
+      }
+      .filters {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        margin: 12px 0;
+      }
+      .choice {
+        display: inline-block;
+        border: 1px solid var(--line);
+        border-radius: 5px;
+        padding: 6px 10px;
+        font-size: 14px;
+      }
+      .on {
+        border-color: var(--brand);
+        font-weight: 700;
+        background: var(--pale);
+      }
+      .week,
+      .data {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed;
+      }
+      .week th,
+      .week td,
+      .data th,
+      .data td {
+        text-align: left;
+        border-bottom: 1px solid var(--line);
+        vertical-align: top;
+        padding: 9px 6px;
+        font-size: 13px;
+        overflow-wrap: anywhere;
+      }
+      .week th,
+      .data th {
+        color: var(--muted);
+        font-weight: 650;
+        background: #f4f7f5;
+      }
+      .week .issue {
+        background: var(--sand);
+        box-shadow: inset 3px 0 #a76e36;
+        font-weight: bold;
+      }
+      .agenda {
+        display: none;
+      }
+      .note {
+        padding: 10px 13px;
+        border-left: 3px solid #a76e36;
+        background: var(--sand);
+        color: #613810;
+        margin: 12px 0;
+      }
+      .pair {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+      }
+      .pair > .space + .space {
+        border-left: 1px solid var(--line);
+        background: #f9fbfa;
+      }
+      .pick {
+        border: 2px solid var(--brand);
+        background: var(--pale);
+      }
+      .card + .card {
+        margin-top: 10px;
+      }
+      .cols > .card + .card,
+      .duo > .card + .card {
+        margin-top: 0;
+      }
+      .sp {
+        margin-top: 14px;
+      }
+      .phonegrid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .phone {
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+      .phonehead,
+      .phonenav {
+        padding: 12px 15px;
+        background: var(--pale);
+        color: var(--brand);
+        font-weight: bold;
+      }
+      .phonebody {
+        padding: 16px;
+        flex: 1;
+      }
+      .phonebody h4 {
+        margin-top: 14px;
+      }
+      .phonenav {
+        font-size: 13px;
+        display: flex;
+        justify-content: space-between;
+        gap: 4px;
+        border-top: 1px solid var(--line);
+      }
+      .field {
+        border: 1px solid #aebab2;
+        padding: 8px 10px;
+        border-radius: 5px;
+        display: block;
+        margin: 4px 0 10px;
+      }
+      .kicker {
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        font-weight: 700;
+        color: var(--muted);
+        margin-bottom: 5px;
+      }
+      .cards2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+        margin-top: 14px;
+      }
+      footer {
+        font-size: 13px;
+        color: var(--muted);
+        margin: 20px 0;
+      }
+      @media (max-width: 1020px) {
+        .desk {
+          grid-template-columns: 150px minmax(0, 1fr);
+        }
+        .cols {
+          grid-template-columns: 1fr;
+        }
+        .phonegrid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        header.top {
+          display: block;
+        }
+        .index {
+          margin-top: 14px;
+        }
+      }
+      @media (max-width: 760px) {
+        .desk,
+        .pair {
+          display: block;
+        }
+        .rail {
+          padding: 12px 16px;
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          flex-wrap: wrap;
+        }
+        .rail nav {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 1px;
+          margin: 0;
+        }
+        .rail a {
+          font-size: 13px;
+          padding: 8px;
+        }
+        .rail small {
+          display: none;
+        }
+        .pair > .space + .space {
+          border-left: 0;
+          border-top: 1px solid var(--line);
+        }
+        .week {
+          display: none;
+        }
+        .agenda {
+          display: block;
+        }
+        .head,
+        .line,
+        .row {
+          flex-wrap: wrap;
+        }
+        .stats {
+          gap: 7px;
+        }
+        .metric {
+          padding: 9px;
+          display: flex;
+          flex-direction: column;
+        }
+        .metric strong {
+          order: -1;
+        }
+        .metric strong {
+          font-size: 23px;
+        }
+        .metric span {
+          font-size: 12px;
+        }
+        .duo,
+        .phonegrid,
+        .cards2 {
+          grid-template-columns: 1fr;
+        }
+        .phone {
+          max-width: 440px;
+          width: 100%;
+        }
+        .space {
+          padding: 14px;
+        }
+        .phonebody {
+          padding: 14px;
+        }
+        .index a {
+          font-size: 14px;
+        }
+        .window {
+          border-radius: 9px;
+        }
+      }
+      @media print {
+        body {
+          background: white;
+        }
+        header.top,
+        main {
+          padding: 0;
+        }
+        .index,
+        .rail {
+          display: none;
+        }
+        .desk,
+        .pair {
+          display: block;
+        }
+        .window,
+        .phone {
+          break-inside: avoid;
+        }
+        .week {
+          display: table;
+        }
+        .agenda {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="top">
+      <div>
+        <h1>CareRoster</h1>
+        <p>Interface wireframes · Fictional Ward A · 7–13 December 2026</p>
+      </div>
+      <nav class="index" aria-label="Wireframe views">
+        <a href="#overview">Manager</a><a href="#week">Weekly roster</a
+        ><a href="#replace">Replacement</a><a href="#mobile">Staff mobile</a>
+      </nav>
+    </header>
+    <main>
+      <section id="overview" class="window desk">
+        <aside class="rail">
+          <div class="word">
+            <span class="mark" aria-hidden="true">+</span> CareRoster
+          </div>
+          <small>Manager workspace</small>
+          <nav aria-label="Manager sections">
+            <a aria-current="page" href="#overview">Overview</a
+            ><a href="#week">Weekly roster</a><a href="#directory">Directory</a
+            ><a href="#approvals">Approvals</a><a href="#replace">Coverage</a
+            ><a href="#workload">Workload</a><a href="#inbox">Inbox</a>
+          </nav>
+        </aside>
+        <div class="space">
+          <div class="head">
+            <div>
+              <div class="kicker">Ward A · Manager</div>
+              <h2>Weekly overview</h2>
+              <p>Friday, 11 December · Asia/Kolkata</p>
+            </div>
+            <span class="choice">Ward A ▾</span>
+          </div>
+          <div class="stats">
+            <div class="metric">
+              <span>Tonight’s coverage</span><strong>1 / 2</strong
+              ><span>Qualified slots filled</span>
+            </div>
+            <div class="metric">
+              <span>Open vacancies tonight</span><strong>1</strong
+              ><span>Charge qualification</span>
+            </div>
+            <div class="metric">
+              <span>Pending approvals</span><strong>2</strong
+              ><span>1 leave · 1 swap</span>
+            </div>
+          </div>
+          <div class="cols">
+            <div class="card">
+              <h3>Coverage alerts</h3>
+              <div class="row">
+                <div>
+                  <b>Friday night · Charge</b>
+                  <p>11 Dec 22:00 → 12 Dec 06:00</p>
+                </div>
+                <span class="status warn">△ Short 1</span>
+              </div>
+              <a class="action" href="#replace">Review vacancy →</a>
+            </div>
+            <div class="card">
+              <h3>Awaiting review</h3>
+              <div class="row">
+                <div>
+                  <b>Time away</b>
+                  <p>1 published duty affected</p>
+                </div>
+                <a href="#approvals">Review</a>
+              </div>
+              <div class="row">
+                <div>
+                  <b>Duty swap</b>
+                  <p>Both nurses consented</p>
+                </div>
+                <a href="#approvals">Review</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="week" class="window space">
+        <div class="head">
+          <div>
+            <div class="kicker">Ward A · Weekly roster</div>
+            <h2>7–13 December</h2>
+            <p>Hospital time · Asia/Kolkata</p>
+          </div>
+          <div class="filters">
+            <span class="choice">‹ Previous</span
+            ><span class="choice">Next ›</span>
+          </div>
+        </div>
+        <div class="filters">
+          <span class="choice on">✓ Published</span
+          ><span class="choice">Draft</span
+          ><span class="choice">All profiles ▾</span>
+        </div>
+        <table class="week">
+          <thead>
+            <tr>
+              <th scope="col">Duty / profile</th>
+              <th scope="col">Mon 7</th>
+              <th scope="col">Tue 8</th>
+              <th scope="col">Wed 9</th>
+              <th scope="col">Thu 10</th>
+              <th scope="col">Fri 11</th>
+              <th scope="col">Sat 12</th>
+              <th scope="col">Sun 13</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Day · General</th>
+              <td>Priya</td>
+              <td>Sam</td>
+              <td>Jay</td>
+              <td>Nila</td>
+              <td>Sam</td>
+              <td>Jay</td>
+              <td>Nila</td>
+            </tr>
+            <tr>
+              <th scope="row">Night · General</th>
+              <td>Alex</td>
+              <td>Jo</td>
+              <td>Ari</td>
+              <td>Alex</td>
+              <td>Jo</td>
+              <td>Ari</td>
+              <td>Alex</td>
+            </tr>
+            <tr>
+              <th scope="row">Night · Charge</th>
+              <td>Kim</td>
+              <td>Dee</td>
+              <td>Ren</td>
+              <td>Kim</td>
+              <td class="issue">
+                △ Short 1<br /><a href="#replace">Find cover</a>
+              </td>
+              <td>Ren</td>
+              <td>Kim</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="agenda">
+          <h3>Friday 11 Dec</h3>
+          <div class="row"><b>Day · General</b><span>Sam</span></div>
+          <div class="row"><b>Night · General</b><span>Jo</span></div>
+          <div class="row">
+            <b>Night · Charge</b><a href="#replace">△ Short 1 · Find cover</a>
+          </div>
+        </div>
+        <p class="sp">
+          Night duty 22:00–06:00 (+1 day). Friday night has 1 of 2 qualified
+          slots filled.
+        </p>
+        <details class="sp">
+          <summary>Assign a slot in a new draft</summary>
+          <div class="card sp">
+            <h3>Monday night · General</h3>
+            <p>Choose a department member for 14 Dec 22:00 to 15 Dec 06:00.</p>
+            <span class="field">Search staff…</span>
+            <div class="row"><b>Jo</b><span>Eligible</span></div>
+            <div class="row">
+              <b>Tao</b><span>Insufficient rest · 6 hours</span>
+            </div>
+            <span class="action primary">Assign Jo to draft</span>
+          </div>
+        </details>
+        <details class="sp">
+          <summary>Draft publication review</summary>
+          <div class="note">
+            <strong>1 required slot vacant.</strong> Charge · Friday 22:00.
+            Review the current gap and choose a reason before publishing.
+          </div>
+          <span class="choice">Shortage reason ▾</span>
+          <span class="action">Acknowledge and publish</span>
+        </details>
+      </section>
+      <section id="replace" class="window pair">
+        <div class="space">
+          <div class="kicker">Published duty · Vacancy</div>
+          <h2>Friday night · Charge</h2>
+          <p>Ward A · 11 Dec 22:00 → 12 Dec 06:00 IST (Asia/Kolkata)</p>
+          <div class="note">
+            <b>△ Short 1 · 1/2 filled</b><br />Charge qualification required
+            through 06:00.
+          </div>
+          <div class="row"><b>General slot</b><span>Jo · Assigned</span></div>
+          <div class="row">
+            <b>Charge slot</b><span>Open · Absence recorded</span>
+          </div>
+          <h3 class="sp">Offer progress</h3>
+          <p>Send offer → Nurse accepts → Manager confirms</p>
+          <p class="sp">
+            Coverage updates after the manager confirms the assignment.
+          </p>
+        </div>
+        <div class="space">
+          <div class="kicker">Replacement panel</div>
+          <h3>Eligible candidates</h3>
+          <p>
+            Fewer prior nights first, then scheduled hours. 13 Nov–10 Dec ·
+            Policy v1.
+          </p>
+          <div class="card pick sp">
+            <div class="line">
+              <b>① Priya</b><span class="tag">Selected</span>
+            </div>
+            <p>1 night · 80 scheduled hours<br />28 of 28 days available</p>
+          </div>
+          <div class="card">
+            <b>② Sam</b>
+            <p>
+              3 nights · 64 scheduled hours<br />Selection reason required below
+              rank one
+            </p>
+          </div>
+          <details class="sp">
+            <summary>Excluded candidates and reasons</summary>
+            <p>
+              Lee · Charge qualification missing.<br />Tao · 6 hours of rest.
+              Configured minimum is 10 hours.
+            </p>
+          </details>
+          <div class="sp">
+            <span class="action primary">Send offer to Priya</span>
+          </div>
+          <details class="sp">
+            <summary>Confirmation after eligibility changes</summary>
+            <div class="note">
+              <b>Confirmation blocked · Charge slot still open</b><br />
+              Priya is unavailable for this duty. Coverage remains 1 of 2.
+            </div>
+            <span class="action">Refresh candidates</span>
+          </details>
+          <details class="sp">
+            <summary>When no candidate qualifies</summary>
+            <div class="note">
+              <b>No eligible candidates</b><br />Review the exclusions. The
+              vacancy remains open for supervisor follow-up.
+            </div>
+          </details>
+        </div>
+      </section>
+      <section id="approvals" class="window space">
+        <div class="kicker">Manager · Approvals</div>
+        <h2>Review requests</h2>
+        <div class="duo sp">
+          <div class="card">
+            <span class="status">Leave · Pending</span>
+            <h3 class="sp">Nila · Time away</h3>
+            <p>14 Dec 06:00–18:00 · Ward A</p>
+            <div class="row">
+              <div>
+                <b>1 duty will become vacant</b>
+                <p>14 Dec · Day · General</p>
+              </div>
+            </div>
+            <div class="filters">
+              <span class="action primary">Approve and open vacancy</span
+              ><span class="action">Deny</span>
+            </div>
+          </div>
+          <div class="card">
+            <span class="status">Swap · Both staff consented</span>
+            <h3 class="sp">Alex ⇄ Ari</h3>
+            <div class="row">
+              <div>
+                <b>Alex receives</b>
+                <p>Wed 16 Dec · Night · General</p>
+              </div>
+            </div>
+            <div class="row">
+              <div>
+                <b>Ari receives</b>
+                <p>Mon 14 Dec · Night · General</p>
+              </div>
+            </div>
+            <span class="action">Review both duties</span>
+          </div>
+        </div>
+      </section>
+      <section id="mobile" class="window space">
+        <div class="kicker">Nurse workspace · Mobile</div>
+        <h2>Duties, consent and requests</h2>
+        <div class="phonegrid sp">
+          <article class="phone">
+            <div class="phonehead">CareRoster · Home</div>
+            <div class="phonebody">
+              <h3>Good evening, Priya</h3>
+              <h4>Next published duty</h4>
+              <p>Ward A · Day · General</p>
+              <b>Mon 14 Dec · 06:00–14:00</b>
+              <p>Asia/Kolkata</p>
+              <div class="note">
+                <b>1 replacement offer</b><br />Respond before Fri 11 Dec 22:00.
+              </div>
+              <span class="action">View offer</span>
+            </div>
+            <div class="phonenav">
+              <span>Home</span><span>Shifts</span><span>Requests</span
+              ><span>Inbox</span>
+            </div>
+          </article>
+          <article class="phone">
+            <div class="phonehead">CareRoster · Requests</div>
+            <div class="phonebody">
+              <h3>Replacement offer</h3>
+              <h4>Fri 11 Dec → Sat 12 Dec</h4>
+              <p>Ward A · Night · Charge</p>
+              <b>22:00–06:00 (+1 day)</b>
+              <p>Asia/Kolkata</p>
+              <p class="sp">
+                Accept to send your consent. A manager will confirm your
+                assignment.
+              </p>
+              <div class="filters">
+                <span class="action primary">Accept offer</span
+                ><span class="action">Decline</span>
+              </div>
+            </div>
+            <div class="phonenav">
+              <span>Home</span><span>Shifts</span><span>Requests</span
+              ><span>Inbox</span>
+            </div>
+          </article>
+          <article class="phone">
+            <div class="phonehead">CareRoster · Requests</div>
+            <div class="phonebody">
+              <h3>Request time away</h3>
+              <h4>Request type</h4>
+              <span class="field">Leave ▾</span>
+              <h4>Start · Asia/Kolkata</h4>
+              <span class="field">14 Dec 2026 · 06:00</span>
+              <h4>End · Asia/Kolkata</h4>
+              <span class="field">14 Dec 2026 · 18:00</span
+              ><span class="action primary">Submit for review</span>
+            </div>
+            <div class="phonenav">
+              <span>Home</span><span>Shifts</span><span>Requests</span
+              ><span>Inbox</span>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section id="directory" class="window space">
+        <div class="kicker">Manager · Directory</div>
+        <h2>Ward A staff</h2>
+        <div class="filters">
+          <span class="choice">Search staff…</span
+          ><span class="choice on">Active staff</span
+          ><span class="choice">Department settings</span
+          ><span class="choice">Shift templates</span>
+        </div>
+        <div class="duo">
+          <div class="card">
+            <h3>Staff directory</h3>
+            <div class="row"><b>Priya</b><span>Charge · General</span></div>
+            <div class="row"><b>Sam</b><span>Charge · General</span></div>
+          </div>
+          <div class="card">
+            <h3>Priya · Staff profile</h3>
+            <p>Active employment · Ward A membership</p>
+            <div class="row">
+              <span>Charge qualification</span><b>Attested</b>
+            </div>
+            <span class="action">Edit qualification dates</span>
+          </div>
+        </div>
+      </section>
+      <section id="workload" class="window space">
+        <div class="kicker">Manager · Workload</div>
+        <h2>Scheduled burden</h2>
+        <p>Ward A · 13 November–10 December 2026 · Asia/Kolkata</p>
+        <table class="data sp">
+          <thead>
+            <tr>
+              <th>Staff</th>
+              <th>Scheduled hours</th>
+              <th>Night duties</th>
+              <th>History</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Priya</td>
+              <td>80</td>
+              <td>1</td>
+              <td>28 / 28 days</td>
+            </tr>
+            <tr>
+              <td>Sam</td>
+              <td>64</td>
+              <td>3</td>
+              <td>28 / 28 days</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+      <section id="inbox" class="window space">
+        <div class="kicker">Nurse workspace · Inbox</div>
+        <h2>Notifications</h2>
+        <div class="row">
+          <div>
+            <span class="tag">Unread</span> <b>Replacement confirmed</b>
+            <p>
+              Ward A · Friday 11 Dec 22:00. Your published shifts have been
+              updated.
+            </p>
+          </div>
+          <span class="action">View duty</span>
+        </div>
+      </section>
+      <footer>
+        Design examples use fictional workforce data and a configured demo
+        policy. The screens illustrate different points in the same workflow.
+      </footer>
+    </main>
+  </body>
+</html>
