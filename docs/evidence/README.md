@@ -1,9 +1,21 @@
-# CareRoster Codex Evidence Pack
+# CareRoster evidence index
 
-Capture evidence as each phase happens. Preserve actual inputs and observed outputs. Record missing information as **pending**. A planned check has no result until executed. Never infer a model or reasoning effort from output, UI defaults or agent identity.
+Start with the [Codex Evidence Pack](CODEX-EVIDENCE-PACK.md). It summarizes the project and links to observations that support the five competition criteria.
 
-1. Copy the [session template](session-template.md) into a dated evidence record or append it to the phase log. Preserve the exact task prompt and material follow-up instructions. If content cannot be published, mark redactions explicitly and keep the original reference in a user-approved private location when available. Use synthetic examples and remove secrets, real employee data and private logs.
-2. Record the model name and reasoning effort from the user's explicit confirmation, with the date and source. Mark each unconfirmed field pending. [Model decisions](model-decisions.md) records the rationale separately from actual settings.
-3. List the tools used and what they accomplished, changed paths, and each validation command with its working directory, input or environment, exit status and test counts where applicable. Attach sanitized output or a CI link. Distinguish passed, failed, skipped and unrun. Record real timings with reproducible conditions.
-4. Record review findings, fixes, remaining risks and human decisions with attribution. Identify solo self-review explicitly. Mark any external review pending until received.
-5. Update the [phase log](phase-log.md) and [traceability matrix](traceability-matrix.md). Record the full commit SHA after the phase commit exists. In a later evidence-only change reference that commit rather than inventing a self-reference. Link the validated release SHA and workflow run when available.
+## Collect evidence after significant work
+
+Run `$codex-evidence-collector` from the CareRoster repository in Codex CLI or Codex Cloud where repository skills are supported. For example, enter “Use $codex-evidence-collector to record this task and update the evidence pack.” For a follow-up, supply the existing session ID and the new verified artifacts or Git results. The [root instructions](../../AGENTS.md#mandatory-evidence-collection) require collection and review before an authorized Git handoff. Workspace instructions drive this behavior during the task. If automatic discovery is unavailable, open and follow the [collector instructions](../../.agents/skills/codex-evidence-collector/SKILL.md) directly.
+
+- Start from the [session template](session-template.md). Store new records in `sessions/`. Preserve the [planning](phase-log.md#phase-2-planning-session), [design](architecture-design-session.md) and [Git workflow](git-workflow-session.md) records at their current paths.
+- Keep task progress separate from phase and lifecycle completion. Use the official stage mapping when supplied. Mark settings individually as **Awaiting user confirmation.** when the actual values are unavailable.
+- Keep screenshots in `screenshots/` and reports in `reports/testing/`, `reports/debugging/`, `reports/security/`, `reports/code-review/`, `reports/deployment/` and `reports/automation/`. Use synthetic data and sanitize all artifacts before saving or linking them.
+- Review the evidence for accuracy, privacy and links. If authorized to commit or push, use the Git workflow after evidence review. Add observed Git references in a later authorized evidence update.
+
+## Tracking documents
+
+- [Phase log](phase-log.md) for project phases and historical sessions.
+- [Model decisions](model-decisions.md) for actual settings, rationale and observed outcomes.
+- [Capability matrix](capability-matrix.md) for capability fit and concrete contributions.
+- [Lifecycle coverage](lifecycle-coverage.md) for stage activities, exit criteria and evidence depth.
+- [Requirements traceability](traceability-matrix.md) for implementation and verification per requirement.
+- [Judging criteria](judging-criteria-matrix.md) for the official weights, supporting artifacts and gaps.

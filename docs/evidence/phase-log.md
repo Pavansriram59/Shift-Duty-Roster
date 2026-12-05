@@ -6,7 +6,7 @@
 | 2 · Engineering planning | Repository guidance, architecture baseline, implementation plan and evidence templates drafted. See [planning session](#phase-2-planning-session). | [Engineering planning commit](https://github.com/Pavansriram59/Shift-Duty-Roster/commit/fa9af6973102811b06c8a4a8dac281e6f95a2149). Detailed human review pending. |
 | Architecture and experience design | [Design package and verification](architecture-design-session.md) | Local phase commit `2ce47fdd3779c6d9a94e1fd304a40973e95d4da9`. Human policy review pending. |
 | Repository Git skill and design handoff | [Skill validation and publication evidence](git-workflow-session.md) | Local phase commit `9d7d85fc998d1021efd45d17bfc06986117c374f`. |
-| Foundation | Pending | Pending |
+| Foundation | Implementation pending. [Evidence workflow setup](sessions/CR-20261205-evidence-collector.md) supports preparation. | Planned commit recorded in the session. |
 | Scheduling setup | Pending | Pending |
 | Publication and replacement | Pending | Pending |
 | Requests, insights and PWA | Pending | Pending |

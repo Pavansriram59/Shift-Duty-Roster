@@ -1,43 +1,59 @@
-# Session record template
+# <Task title>
 
-Copy for each substantive session. Replace pending fields only with observed or user-confirmed information.
+## Session information
 
 | Field | Record |
 | --- | --- |
-| Session ID, date and phase | Pending |
-| Requirement, story and risk IDs | Pending |
-| Starting revision and workspace | Pending |
-| User-confirmed model | Pending |
-| User-confirmed reasoning effort | Pending |
-| Confirmation source, date and rationale | Pending |
-| Final phase commit and PR or run URL | Pending |
+| Session ID and stable task reference | |
+| Date and time with zone, if available | |
+| Development phase | |
+| Lifecycle stage and mapping authority | |
+| Task objective | |
+| Requirement, story and risk IDs | |
 
-## Actual prompts
+Record the original user prompt and material steering, or a sanitized prompt reference. Mark redactions. List each task acceptance criterion with its project reference where applicable.
 
-Paste the exact task prompt and subsequent steering in chronological order. Mark any redaction and record its reason and source reference.
+## Model configuration
 
-Pending
+| Actual model and source | Actual effort and source | Model rationale | Effort rationale | Setting changes, with source | Observed benefits or limitations |
+| --- | --- | --- | --- | --- | --- |
 
-## Tools and changes
+Use **Awaiting user confirmation.** for each unavailable setting. Record a change only if it was observed. Attribute the proposed selection and rationale to its source.
 
-| Capability used | Observed action and artifact |
-| --- | --- |
-| Pending | Pending |
+## Codex capabilities used
 
-| File or artifact | Change and reason |
-| --- | --- |
-| Pending | Pending |
+| Capability | Why it fit | Contribution and tangible outcome | Supporting evidence | Limitations |
+| --- | --- | --- | --- | --- |
 
-## Validation
+## Implementation evidence
 
-| Exact command or manual procedure | Working directory, version, dataset and environment | Exit status, counts and outcome | Evidence link |
+List features, files created, modified and removed, architecture choices, trade-offs, dependencies, database changes, API changes and business rules relevant to the task. Identify unrelated work visible in the checkout without attributing it to this task.
+
+## Verification evidence
+
+| Command or manual procedure | Working directory, versions, fixture and environment | Result, exit code and pass/fail/skip counts | Evidence link |
 | --- | --- | --- | --- |
-| Pending | Pending | Pending | Pending |
 
-## Review and decisions
+Identify tests created or modified, individual relevant test results, build, lint and type-check results, and measured coverage if available. Mark unrun checks and their reasons.
 
-| Reviewer or decision maker | Finding or decision and source | Disposition and verification |
+| Acceptance criterion | Status | Implementation and verification evidence |
 | --- | --- | --- |
-| Pending | Pending | Pending |
 
-Record open risks, skipped checks and the recommendation for gate approval here. Pending.
+## Debugging evidence
+
+For each significant defect, record the problem, expected and actual behavior, safe reproduction steps where appropriate, verified root cause or open hypothesis, initial failure, fix, regression results and remaining limits. Mark unavailable artifacts. Record security findings and mitigations in a sanitized form.
+
+## Human contribution and review
+
+| Source and attribution | Decision, review finding or recommendation | Disposition and verification |
+| --- | --- | --- |
+
+Distinguish user-confirmed choices, scope changes, accepted or rejected suggestions, corrections and trade-offs from Codex decisions. Label self-review explicitly and cite independent review only when available.
+
+## Git evidence
+
+Record the sanitized repository identifier, branch, starting revision, relevant file changes, and planned or actual commit title. Add verified full commit SHA, push status, PR URL and CI URL when available. Keep the starting revision distinct from the result commit.
+
+## Outcome
+
+Summarize completed functionality, acceptance status, observed verification, known limitations, unresolved blockers, deferred tasks, recommended next steps and missing artifacts. Label unverified assumptions and recommendations.

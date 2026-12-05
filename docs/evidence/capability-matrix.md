@@ -1,0 +1,13 @@
+# Codex capability matrix
+
+Track observed use by session and capability. Record what each choice enabled and link the outcome.
+
+| Capability | Development phase | Task or session | Reason for use | Contribution and outcome | Supporting evidence and files or commits | Limitations |
+| --- | --- | --- | --- | --- | --- | --- |
+| Repository understanding | Phase 2 · Engineering planning | Planning session | Establish product scope and starting revision | Derived architecture and validation guidance from the five Phase 1 documents | [Observed checks](phase-log.md#observations-and-checks), `fa9af69` | Application scaffolding pending at that point |
+| Terminal execution | Phase 2 · Engineering planning | Planning session | Check planned packages and documentation | Captured dependency resolution and documentation validation results | [Observed checks](phase-log.md#observations-and-checks), `fa9af69` | Evidence covers dependency resolution and docs |
+| Custom skill | Repository Git workflow | Git workflow session | Preserve a repeatable and authorized publication workflow | Added and validated the repository Git skill | [Git workflow session](git-workflow-session.md), `9d7d85f` | Publication outcomes apply to the recorded branch and commit |
+| Repository understanding and AGENTS.md | Foundation preparation | CR-20261205-evidence-collector | Preserve existing Git safety and project scope | Located the published Git skill and integrated the repository workflow | [Session](sessions/CR-20261205-evidence-collector.md), base `71c7bb7` | Application implementation pending |
+| Custom skills | Foundation preparation | CR-20261205-evidence-collector | Build a reusable evidence workflow using the official skill authoring process | Initialized and validated the collector with skill-creator | [Collector](../../.agents/skills/codex-evidence-collector/SKILL.md), [session](sessions/CR-20261205-evidence-collector.md) | Fresh-session discovery has not been tested |
+| Multi-file editing | Foundation preparation | CR-20261205-evidence-collector | Keep triggers, handoff and documentation consistent | Linked the new collector, template and trackers to the existing workflow | [Evidence index](README.md), [session](sessions/CR-20261205-evidence-collector.md) | Documentation scope |
+| Terminal and Cloud execution | Foundation preparation | CR-20261205-evidence-collector | Verify the published base and deliverables | Inspected the checkout and ran skill and documentation checks | [Session](sessions/CR-20261205-evidence-collector.md) | Checks cover documentation and repository structure |

@@ -20,7 +20,16 @@ The checks below are release targets derived from Phase 1. Pending means executi
 
 The [architecture review](../architecture/design-review.md) maps the design to every FR, NFR and story. The [design session](architecture-design-session.md) records contract, diagram and wireframe checks. Validated design commit `2ce47fdd3779c6d9a94e1fd304a40973e95d4da9`. Runtime evidence remains pending.
 
+## Implementation and verification updates
+
+Requirement-specific updates record the story, acceptance criterion, phase, implementation paths, related tests and observed results, session, Git references and implementation status. Requirements in the planning table above have pending runtime verification. Preserve planned checks and record observed verification here as it becomes available.
+
+| Requirement ID | Story and acceptance criterion | Phase | Implementation | Tests and observed results | Session and Git | Status |
+| --- | --- | --- | --- | --- | --- | --- |
+
 ## Competition evidence
+
+The [judging criteria matrix](judging-criteria-matrix.md) carries current criterion-level evidence and gaps. The entries below preserve the original planning and design mapping.
 
 | Judging criterion | Evidence to link | Status |
 | --- | --- | --- |

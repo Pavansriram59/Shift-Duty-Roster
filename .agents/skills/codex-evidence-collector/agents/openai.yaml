@@ -1,0 +1,4 @@
+interface:
+  display_name: "Codex Evidence Collector"
+  short_description: "Capture and maintain CareRoster task evidence"
+  default_prompt: "Use $codex-evidence-collector to record this CareRoster task and update the evidence pack."
