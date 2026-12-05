@@ -1,0 +1,4 @@
+interface:
+  display_name: "Git Commit and Push"
+  short_description: "Validate, commit, and push CareRoster changes"
+  default_prompt: "Use $git-commit-push to validate and commit this CareRoster phase and push to the authorized feature branch."
